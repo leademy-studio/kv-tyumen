@@ -72,24 +72,38 @@ fields:
     dp_portfolio_title:
         label: Заголовок портфолио
         type: text
-        tab: Портфолио и заявка
+        tab: Портфолио
         default: Портфолио
-        comment: Работы редактируются в разделе «Кейсы портфолио», этапы ремонта — в разделе «Как мы работаем».
+    dp_portfolio_cases:
+        label: Кейсы на странице
+        type: entries
+        source: Site\CaseStudy
+        tab: Портфолио
+        defaultSort:
+            column: title
+            direction: asc
+        commentAbove: Отметьте кейсы из любой категории. На сайте они появятся в порядке портфолио после публикации. Снимите все отметки, чтобы показывать все опубликованные кейсы категории «Ремонт по дизайн-проекту».
+
+    _how_we_work:
+        type: mixin
+        source: Site\HowWeWork
+        tab: Как мы работаем
+
     dp_cta_title:
         label: Заголовок формы
         type: text
-        tab: Портфолио и заявка
+        tab: Заявка
         default: Рассчитаем стоимость ремонта за 3 часа — бесплатно
     dp_cta_subtitle:
         label: Подзаголовок формы
         type: textarea
         size: small
-        tab: Портфолио и заявка
+        tab: Заявка
         default: Оставьте заявку — подберём решение, сориентируем по срокам и бюджету.
     dp_cta_button:
         label: Текст кнопки формы
         type: text
-        tab: Портфолио и заявка
+        tab: Заявка
         default: Оставить заявку
 
     dp_meta_title:

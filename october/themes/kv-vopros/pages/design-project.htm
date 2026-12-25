@@ -2,28 +2,17 @@ title = "Ремонт по дизайн проекту"
 url = "/design-project"
 layout = "default"
 
-[builderList caseList]
-modelClass = "Site\\CaseStudy"
-scope = "-"
-displayColumn = "title"
-noRecordsMessage = "No records found"
-[global designProject]
-handle = "Site\\DesignProject"
-[global howWeWork]
-handle = "Site\\HowWeWork"
 ==
 function onStart()
 {
-    $section = 'Site\\CaseStudy';
-    // Include drafts so we can apply our own publish filters and avoid Tailor scoping them out
-    $this['cases'] = \Tailor\Models\EntryRecord::inSection($section)->withDrafts()
-        ->where('is_enabled', 1)
-        ->where(function ($q) {
-            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
-        })
-        ->where(function ($q) {
-            $q->whereNull('expired_at')->orWhere('expired_at', '>=', now());
-        })
+    $page = \Tailor\Models\GlobalRecord::inGlobal('Site\\DesignProject')->first();
+    $this['designProject'] = $page;
+
+    // Check stored links before applying publication filters, even if all selected cases are hidden.
+    $selection = $page?->dp_portfolio_cases();
+    $ids = $selection?->newPivotQuery()->pluck($selection->getRelatedPivotKeyName())->all() ?? [];
+    $cases = \App\Classes\SiteSeo::publishedEntries('Site\\CaseStudy');
+    $this['cases'] = ($ids ? $cases->whereKey($ids) : $cases->where('service_type', 'design-project'))
         ->orderByRaw('sort_order is null')
         ->orderBy('sort_order', 'asc')
         ->orderBy('published_at', 'desc')
@@ -414,35 +403,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const allCards = Array.from(portfolioContainer.querySelectorAll('.portfolio-card-wrapper'));
     const itemsPerLoad = 6; // 2 ряда по 3 карточки
     let currentlyVisible = itemsPerLoad;
-    const activeFilter = 'design-project'; // Фильтруем только по "Ремонт по дизайн-проекту"
 
     function updateDisplay() {
-        const matchingCards = [];
-
-        // Сначала отфильтровываем нужные карточки и скрываем остальные
-        allCards.forEach(card => {
-            if (card.dataset.category === activeFilter) {
-                matchingCards.push(card);
-            } else {
-                card.classList.add('is-hidden');
-            }
+        allCards.forEach((card, index) => {
+            card.classList.toggle('is-hidden', index >= currentlyVisible);
         });
-
-        // Применяем логику "показать еще" только к отфильтрованным карточкам
-        matchingCards.forEach((card, index) => {
-            if (index < currentlyVisible) {
-                card.classList.remove('is-hidden');
-            } else {
-                card.classList.add('is-hidden');
-            }
-        });
-
         if (showMoreButton) {
-            if (currentlyVisible >= matchingCards.length) {
-                showMoreButton.parentElement.style.display = 'none';
-            } else {
-                showMoreButton.parentElement.style.display = 'block';
-            }
+            showMoreButton.parentElement.style.display = currentlyVisible >= allCards.length ? 'none' : 'block';
         }
     }
 
@@ -9622,6 +9589,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 </script>
                 <!-- /T396 -->
             </div>
+            {% if cases|length %}
             <div id="rec1513757131" class="r t-rec" style="" data-animationappear="off" data-record-type="396">
                 <!-- T396 -->
                 <style>
@@ -9790,6 +9758,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                 </style>
             {% partial 'portfolio-grid' headingTag='h2' portfolioHeading=designProject.dp_portfolio_title %}
+            {% endif %}
             <div
                 id="rec1505205231"
                 class="r t-rec"
@@ -11790,7 +11759,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                     }
                 </style>
-                {% partial "how-we-work" %}
+                {% partial "how-we-work" howWeWork=designProject %}
                 <script>
                     t_onFuncLoad("t396_initialScale", function () {
                         t396_initialScale("1505205231");

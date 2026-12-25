@@ -1,19 +1,18 @@
 uuid: 1564d020-4902-46e2-bb65-7adf11fa7ae4
 handle: Site\HowWeWork
-type: global
+type: mixin
 name: Как мы работаем
 
-primaryNavigation:
-    label: Как мы работаем
-    icon: icon-list-ol
-    order: 100
-
-navigation:
-    label: Как мы работаем
-    icon: icon-list-ol
-    order: 20
-
 fields:
+    hww_background:
+        label: Фоновое изображение
+        type: mediafinder
+        mode: image
+        comment: Если изображение не выбрано, используется фон из макета.
+    hww_button:
+        label: Текст кнопки заявки
+        type: text
+        default: Оставить заявку
     how_we_work_title:
         label: Заголовок секции
         type: text

@@ -44,7 +44,7 @@
                         >
                             <div
                                 class="tn-atom t-bgimg"
-                                data-original="/themes/kv-vopros/assets/images/tild3766-6432-4737-b361-666139613964__rectangle_4737.png"
+                                data-original="{{ howWeWork.hww_background ? howWeWork.hww_background|media : '/themes/kv-vopros/assets/images/tild3766-6432-4737-b361-666139613964__rectangle_4737.png' }}"
                                 aria-label=""
                                 role="img"
                             ></div>
@@ -1306,7 +1306,7 @@
                             data-field-heightunits-res-640-value="px"
                             data-field-textfit-res-640-value="autoheight"
                         >
-                            <div class="tn-atom"><a href="#zeroform" style="color: inherit">Оставить заявку</a></div>
+                            <div class="tn-atom"><a href="#zeroform" style="color: inherit">{{ howWeWork.hww_button|default('Оставить заявку')|e }}</a></div>
                         </div>
                         <div
                             class="t396__elem tn-elem tn-elem__1505205231176217078099990330 t396__elem--anim-hidden"
@@ -1384,7 +1384,7 @@
                             data-field-heightunits-res-640-value="px"
                             data-field-textfit-res-640-value="autoheight"
                         >
-                            <div class="tn-atom"><a href="#zeroform" style="color: inherit">Оставить заявку</a></div>
+                            <div class="tn-atom"><a href="#zeroform" style="color: inherit">{{ howWeWork.hww_button|default('Оставить заявку')|e }}</a></div>
                         </div>
                         <div
                             class="t396__elem tn-elem tn-elem__1505205231176217073097753000 t396__elem--anim-hidden"
