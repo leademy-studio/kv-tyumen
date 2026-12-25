@@ -25,10 +25,12 @@ fields:
     hww_step1_title:
         label: Заголовок
         type: text
+        default: 'Стандарт'
     hww_step1_description:
         label: Описание
         type: richeditor
         size: small
+        default: 'Выбираете подходящий тариф&nbsp;— Стандарт, Премиум или&nbsp;индивидуальный.'
 
     _section_hww_step2:
         label: Шаг 2
@@ -36,10 +38,12 @@ fields:
     hww_step2_title:
         label: Заголовок
         type: text
+        default: 'Переговоры в офисе'
     hww_step2_description:
         label: Описание
         type: richeditor
         size: small
+        default: 'Обсуждаем детали, показываем материалы и&nbsp;проекты, отвечаем на&nbsp;вопросы.'
 
     _section_hww_step3:
         label: Шаг 3
@@ -47,10 +51,12 @@ fields:
     hww_step3_title:
         label: Заголовок
         type: text
+        default: 'Экскурсия на объекты'
     hww_step3_description:
         label: Описание
         type: richeditor
         size: small
+        default: 'Показываем наши работы вживую — в процессе и после сдачи.'
 
     _section_hww_step4:
         label: Шаг 4
@@ -58,10 +64,12 @@ fields:
     hww_step4_title:
         label: Заголовок
         type: text
+        default: 'Подписание договора'
     hww_step4_description:
         label: Описание
         type: richeditor
         size: small
+        default: 'Фиксируем сроки, объём работ и&nbsp;финальную стоимость.'
 
     _section_hww_step5:
         label: Шаг 5
@@ -69,10 +77,12 @@ fields:
     hww_step5_title:
         label: Заголовок
         type: text
+        default: 'Встреча на объекте с прорабом'
     hww_step5_description:
         label: Описание
         type: richeditor
         size: small
+        default: 'Совместно с мастером уточняем расположение розеток, выключателей, световых сценариев.'
 
     _section_hww_step6:
         label: Шаг 6
@@ -80,10 +90,12 @@ fields:
     hww_step6_title:
         label: Заголовок
         type: text
+        default: 'Закупка всех материалов'
     hww_step6_description:
         label: Описание
         type: richeditor
         size: small
+        default: 'Мы подбираем и закупаем черновые и чистовые материалы — вы только утверждаете.'
 
     _section_hww_step7:
         label: Шаг 7
@@ -91,7 +103,9 @@ fields:
     hww_step7_title:
         label: Заголовок
         type: text
+        default: 'Фото и видеоотчёты на этапах'
     hww_step7_description:
         label: Описание
         type: richeditor
         size: small
+        default: 'Вы всегда в курсе, что происходит на объекте — без необходимости постоянно присутствовать'

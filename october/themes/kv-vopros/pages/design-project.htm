@@ -7,8 +7,10 @@ modelClass = "Site\\CaseStudy"
 scope = "-"
 displayColumn = "title"
 noRecordsMessage = "No records found"
-[global services]
-handle = "Site\\Services"
+[global designProject]
+handle = "Site\\DesignProject"
+[global howWeWork]
+handle = "Site\\HowWeWork"
 ==
 function onStart()
 {
@@ -28,11 +30,11 @@ function onStart()
         ->get();
 }
 ==
-{% set dpBackgroundImage = services.dp_background_image ? services.dp_background_image|media : '/themes/kv-vopros/assets/images/tild3765-3735-4431-b566-623264663433__rectangle_4735.png' %}
-{% set dpWeCanImage1 = services.dp_we_can_image1 ? services.dp_we_can_image1|media : '/themes/kv-vopros/assets/images/tild3163-3966-4939-a634-366338396139__rectangle_4755.png' %}
-{% set dpWeCanImage2 = services.dp_we_can_image2 ? services.dp_we_can_image2|media : '/themes/kv-vopros/assets/images/tild6634-6364-4635-a630-353039323334__rectangle_4756.png' %}
-{% set seoTitle = services.dp_meta_title ?: 'Ремонт по дизайн проекту' %}
-{% set seoDescription = services.dp_meta_description ?: '' %}
+{% set dpBackgroundImage = designProject.dp_background_image ? designProject.dp_background_image|media : '/themes/kv-vopros/assets/images/tild3765-3735-4431-b566-623264663433__rectangle_4735.png' %}
+{% set dpWeCanImage1 = designProject.dp_we_can_image1 ? designProject.dp_we_can_image1|media : '/themes/kv-vopros/assets/images/tild3163-3966-4939-a634-366338396139__rectangle_4755.png' %}
+{% set dpWeCanImage2 = designProject.dp_we_can_image2 ? designProject.dp_we_can_image2|media : '/themes/kv-vopros/assets/images/tild6634-6364-4635-a630-353039323334__rectangle_4756.png' %}
+{% set seoTitle = designProject.dp_meta_title ?: 'Ремонт по дизайн проекту' %}
+{% set seoDescription = designProject.dp_meta_description ?: '' %}
 {% put head %}
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
         <!--metatextblock-->
@@ -8460,7 +8462,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             data-field-height-res-640-value="141"
                             data-field-width-res-640-value="491"
                         >
-                            <h1 class="tn-atom" field="tn_text_176094950781015430">{{ services.dp_title | default('Ремонт по дизайн проекту') }}</h1>
+                            <h1 class="tn-atom" field="tn_text_176094950781015430">{{ designProject.dp_title | default('Ремонт по дизайн проекту')|e }}</h1>
                         </div>
                     </div>
                 </div>
@@ -9223,8 +9225,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             data-field-width-res-640-value="553"
                         >
                             <div class="tn-atom" field="tn_text_176096108148730010">
-                                Работаем поэтапно, с&nbsp;прозрачной сметой, авторским надзором и&nbsp;фотоотчётами.
-                                Итог&nbsp;— интерьер, в&nbsp;котором хочется жить.
+                                {{ designProject.dp_section2_body|default('Работаем поэтапно, с&nbsp;прозрачной сметой, авторским надзором и&nbsp;фотоотчётами. Итог&nbsp;— интерьер, в&nbsp;котором хочется жить.')|raw }}
                             </div>
                         </div>
                         <div
@@ -9296,7 +9297,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             data-field-width-res-640-value="209"
                         >
                             <div class="tn-atom" field="tn_text_176217251928629930">
-                                Доверить нам&nbsp;всё: от&nbsp;замеров и&nbsp;планировок до&nbsp;декора и&nbsp;текстиля
+                                {{ designProject.dp_we_can_text2|default('Доверить нам&nbsp;всё: от&nbsp;замеров и&nbsp;планировок до&nbsp;декора и&nbsp;текстиля')|raw }}
                             </div>
                         </div>
                         <div
@@ -9442,7 +9443,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             data-field-width-res-640-value="209"
                         >
                             <div class="tn-atom" field="tn_text_176217317043854710">
-                                {{ services.dp_we_can_text1|raw ?: 'Принести свой проект&nbsp;— и&nbsp;мы&nbsp;точно воплотим его&nbsp;в&nbsp;жизнь' }}
+                                {{ designProject.dp_we_can_text1|default('Принести свой проект&nbsp;— и&nbsp;мы&nbsp;точно воплотим его&nbsp;в&nbsp;жизнь')|raw }}
                             </div>
                         </div>
                         <div
@@ -9543,7 +9544,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             data-field-left-res-640-value="40"
                             data-field-width-res-640-value="235"
                         >
-                            <div class="tn-atom" field="tn_text_176217252634968260">Вы можете:</div>
+                            <div class="tn-atom" field="tn_text_176217252634968260">{{ designProject.dp_we_can_title|default('Вы можете:')|e }}</div>
                         </div>
                         <div
                             class="t396__elem tn-elem tn-elem__1513757051176190963383537240"
@@ -9575,7 +9576,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             data-field-width-res-640-value="506"
                         >
                             <div class="tn-atom" field="tn_text_176190963383537240">
-                                {{ services.dp_section2_subtitle|raw ?: 'Мы&nbsp;реализуем как&nbsp;готовые дизайн-проекты, так&nbsp;и&nbsp;создаём их&nbsp;с&nbsp;нуля под&nbsp;ключ&nbsp;— с&nbsp;учётом планировки, образа жизни и&nbsp;бюджета.' }}
+                                {{ designProject.dp_section2_subtitle|default('Мы&nbsp;реализуем как&nbsp;готовые дизайн-проекты, так&nbsp;и&nbsp;создаём их&nbsp;с&nbsp;нуля под&nbsp;ключ&nbsp;— с&nbsp;учётом планировки, образа жизни и&nbsp;бюджета.')|raw }}
                             </div>
                         </div>
                         <div
@@ -9605,7 +9606,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             data-field-width-res-640-value="570"
                             data-field-fontsize-res-640-value="33"
                         >
-                            <div class="tn-atom" field="tn_text_176096108149381830">{{ services.dp_section2_title | default('Под ваш стиль, задачи и бюджет') }}</div>
+                            <div class="tn-atom" field="tn_text_176096108149381830">{{ designProject.dp_section2_title | default('Под ваш стиль, задачи и бюджет')|e }}</div>
                         </div>
                     </div>
                 </div>
@@ -9788,7 +9789,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                     }
                 </style>
-            {% partial 'portfolio-grid' headingTag='h2' %}
+            {% partial 'portfolio-grid' headingTag='h2' portfolioHeading=designProject.dp_portfolio_title %}
             <div
                 id="rec1505205231"
                 class="r t-rec"
@@ -11981,7 +11982,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 </script>
                                 <!-- nominify end -->
                 </div>
-                {% partial 'cost-form' %}
+                {% partial 'cost-form' costTitle=designProject.dp_cta_title costSubtitle=designProject.dp_cta_subtitle costButton=designProject.dp_cta_button %}
                     <style>
                         #rec1502996131 .t396__artboard {
                             height: 311px;

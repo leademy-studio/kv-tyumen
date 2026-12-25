@@ -30,24 +30,6 @@ fields:
         size: small
         tab: Микроразметка
         commentAbove: Описывайте услугу, представленную на странице. Пустое описание не попадает в JSON-LD.
-    _section_design_project_seo:
-        label: Мета-теги страницы "Дизайн-проект"
-        type: section
-        tab: SEO
-
-    dp_meta_title:
-        label: Title для /design-project
-        commentAbove: 'Текст для тега <title> и og:title страницы /design-project.'
-        type: text
-        tab: SEO
-
-    dp_meta_description:
-        label: Description для /design-project
-        commentAbove: 'Текст для meta name="description" и og:description страницы /design-project.'
-        type: textarea
-        size: small
-        tab: SEO
-
     _section_complex_repair_seo:
         label: Мета-теги страницы "Пакетный ремонт"
         type: section
@@ -84,35 +66,6 @@ fields:
         size: small
         tab: SEO
 
-    _section_design_project:
-        label: Дизайн-проект
-        type: section
-        tab: Дизайн-проект
-
-    dp_background_image:
-        label: Фоновое изображение страницы
-        type: mediafinder
-        mode: image
-        tab: Дизайн-проект
-
-    dp_title:
-        label: Заголовок страницы
-        type: text
-        tab: Дизайн-проект
-        default: 'Ремонт по дизайн проекту'
-
-    dp_section2_title:
-        label: Заголовок второй секции
-        type: text
-        tab: Дизайн-проект
-        default: 'Под ваш стиль, задачи и бюджет'
-
-    dp_section2_subtitle:
-        label: Подзаголовок
-        type: richeditor
-        size: small
-        tab: Дизайн-проект
-
     cr_card1_image:
         label: Изображение карточки 1
         type: mediafinder
@@ -142,35 +95,6 @@ fields:
         type: mediafinder
         mode: image
         tab: Пакетный ремонт
-
-    _section_we_can:
-        label: Блок "Мы можем"
-        type: section
-        tab: Дизайн-проект
-
-    dp_we_can_image1:
-        label: Изображение 1
-        type: mediafinder
-        mode: image
-        tab: Дизайн-проект
-
-    dp_we_can_text1:
-        label: Текст 1
-        type: richeditor
-        size: small
-        tab: Дизайн-проект
-
-    dp_we_can_image2:
-        label: Изображение 2
-        type: mediafinder
-        mode: image
-        tab: Дизайн-проект
-
-    dp_we_can_text2:
-        label: Текст 2
-        type: richeditor
-        size: small
-        tab: Дизайн-проект
 
     _section_complex_repair:
         label: Пакетный ремонт

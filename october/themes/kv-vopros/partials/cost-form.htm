@@ -11,8 +11,8 @@
 <section class="cost-form-section" id="cost-form">
     <div class="cost-form-container">
         <div class="cost-form__text-content">
-            <h2 class="cost-form__title">Рассчитаем стоимость ремонта за 3 часа — бесплатно</h2>
-            <p class="cost-form__subtitle">Оставьте заявку — подберём решение, сориентируем по срокам и бюджету.</p>
+            <h2 class="cost-form__title">{{ costTitle|default('Рассчитаем стоимость ремонта за 3 часа — бесплатно')|e }}</h2>
+            <p class="cost-form__subtitle">{{ costSubtitle|default('Оставьте заявку — подберём решение, сориентируем по срокам и бюджету.')|e }}</p>
         </div>
         <div class="cost-form__form-content">
             <form
@@ -27,7 +27,7 @@
                     <input type="checkbox" id="cost-form-policy" name="policy" class="cost-form__checkbox" required>
                     <label for="cost-form-policy" class="cost-form__checkbox-label">Я согласен с <a href="/policy" target="_blank">политикой обработки персональных данных</a></label>
                 </div>
-                <button type="submit" class="cost-form__button"><span>Оставить заявку</span></button>
+                <button type="submit" class="cost-form__button"><span>{{ costButton|default('Оставить заявку')|e }}</span></button>
             </form>
         </div>
     </div>

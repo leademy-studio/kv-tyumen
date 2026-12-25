@@ -1,6 +1,6 @@
 <div class="portfolio-grid-wrapper">
     {% if headingTag == 'h2' %}
-    <h2 class="portfolio-title">Портфолио</h2>
+    <h2 class="portfolio-title">{{ portfolioHeading|default('Портфолио')|e }}</h2>
     {% else %}
     <h1 class="portfolio-title">Портфолио</h1>
     {% endif %}
