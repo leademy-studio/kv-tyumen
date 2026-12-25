@@ -75,14 +75,23 @@ fields:
         tab: Портфолио
         default: Портфолио
     dp_portfolio_cases:
-        label: Кейсы на странице
+        label: Выбор кейсов
+        span: left
         type: entries
         source: Site\CaseStudy
         tab: Портфолио
         defaultSort:
             column: title
             direction: asc
-        commentAbove: Отметьте кейсы из любой категории. На сайте они появятся в порядке портфолио после публикации. Снимите все отметки, чтобы показывать все опубликованные кейсы категории «Ремонт по дизайн-проекту».
+        commentAbove: Отметьте работы из любой категории. На сайте появятся только опубликованные кейсы.
+        comment: Если снять все отметки, на сайте появятся все опубликованные работы категории «Ремонт по дизайн-проекту».
+    dp_portfolio_order:
+        label: Порядок на странице
+        type: partial
+        path: ~/app/partials/_design_project_order.php
+        tab: Портфолио
+        span: right
+        commentAbove: Перетащите выбранные кейсы и сохраните изменения. Порядок в общем портфолио останется прежним.
 
     _how_we_work:
         type: mixin

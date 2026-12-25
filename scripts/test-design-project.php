@@ -64,6 +64,9 @@ try {
         if (!str_contains($form, 'name="GlobalRecord[' . $key . ']"')) {
             throw new RuntimeException("Missing editor field $key");
         }
+        if ($key === 'dp_portfolio_order') {
+            continue;
+        }
         if ($key === 'dp_portfolio_cases') {
             if (!str_contains($form, 'DP test other') || !str_contains($form, 'DP test design')) {
                 throw new RuntimeException('Missing cases in the selection list');
@@ -77,9 +80,12 @@ try {
         };
     }
 
-    $save = function ($cases) use ($controller, $url, $values) {
+    $save = function ($cases, $order = []) use ($controller, $url, $values) {
         Request::swap(Illuminate\Http\Request::create($url, 'POST', [
-            'GlobalRecord' => $values + ['dp_portfolio_cases' => $cases],
+            'GlobalRecord' => $values + [
+                'dp_portfolio_cases' => $cases,
+                'dp_portfolio_order' => implode(',', $order),
+            ],
         ]));
         $controller->onSave();
     };
@@ -95,6 +101,18 @@ try {
     }
     if (substr_count($html, 'test-hww_button') !== 2 || !str_contains($html, 'test-hww_step7_title')) {
         throw new RuntimeException('Missing step or mobile/desktop button');
+    }
+    $selected = [$ids['other'], $ids['design'], $ids['disabled']];
+    $order = [$ids['disabled'], $ids['design'], $ids['other']];
+    $save($selected, $order);
+    $fresh = GlobalRecord::findForGlobal('Site\\DesignProject');
+    if ($fresh->dp_portfolio_order !== implode(',', $order)
+        || designProjectCases(renderDesignProject()) !== ['design', 'other']) {
+        throw new RuntimeException('Page-specific order was not saved or applied');
+    }
+    $save($selected, [$ids['unselected'], $ids['other']]);
+    if (designProjectCases(renderDesignProject()) !== ['other', 'design']) {
+        throw new RuntimeException('Stale IDs must be ignored and unranked cases appended');
     }
     $save([$ids['disabled']]);
     if (str_contains(renderDesignProject(), 'class="portfolio-grid-wrapper"')) {

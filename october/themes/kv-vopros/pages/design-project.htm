@@ -12,11 +12,18 @@ function onStart()
     $selection = $page?->dp_portfolio_cases();
     $ids = $selection?->newPivotQuery()->pluck($selection->getRelatedPivotKeyName())->all() ?? [];
     $cases = \App\Classes\SiteSeo::publishedEntries('Site\\CaseStudy');
-    $this['cases'] = ($ids ? $cases->whereKey($ids) : $cases->where('service_type', 'design-project'))
+    $cards = ($ids ? $cases->whereKey($ids) : $cases->where('service_type', 'design-project'))
         ->orderByRaw('sort_order is null')
         ->orderBy('sort_order', 'asc')
         ->orderBy('published_at', 'desc')
         ->get();
+
+    // Rank only the published selection. Unranked cases keep their portfolio order.
+    if ($ids && $page->dp_portfolio_order) {
+        $positions = array_flip(explode(',', $page->dp_portfolio_order));
+        $cards = $cards->sortBy(fn ($case) => $positions[$case->id] ?? PHP_INT_MAX)->values();
+    }
+    $this['cases'] = $cards;
 }
 ==
 {% set dpBackgroundImage = designProject.dp_background_image ? designProject.dp_background_image|media : '/themes/kv-vopros/assets/images/tild3765-3735-4431-b566-623264663433__rectangle_4735.png' %}
