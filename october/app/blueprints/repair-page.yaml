@@ -14,6 +14,32 @@ fields:
         type: text
         required: true
         tab: Первый экран и преимущества
+    show_in_footer:
+        label: Добавить в футер
+        type: checkbox
+        default: false
+        comment: Ссылка появится внизу сайта после публикации страницы.
+        tab: Первый экран и преимущества
+    footer_title:
+        label: Подпись ссылки в футере
+        type: text
+        comment: Если оставить пустым, используется название страницы.
+        span: left
+        trigger:
+            action: show
+            field: show_in_footer
+            condition: checked
+        tab: Первый экран и преимущества
+    footer_order:
+        label: Порядок в футере
+        type: number
+        comment: Меньшие числа идут первыми. Без номера ссылка добавляется в конец.
+        span: right
+        trigger:
+            action: show
+            field: show_in_footer
+            condition: checked
+        tab: Первый экран и преимущества
     cr_background_image:
         label: Фоновое изображение страницы
         type: mediafinder
