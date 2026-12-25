@@ -1,0 +1,103 @@
+uuid: e697ec36-c270-4bb5-b432-fe4e265d05ce
+handle: Site\DesignProject
+type: global
+name: Дизайн-проект
+customMessages:
+    titleUpdateForm: Редактирование страницы «Дизайн-проект»
+navigation:
+    label: Дизайн-проект
+    icon: icon-pencil-square-o
+    parent: Site\Services
+    order: 27
+
+fields:
+    dp_title:
+        label: Заголовок страницы (H1)
+        type: text
+        tab: Первый экран и описание
+        commentAbove: Страница /design-project
+        default: Ремонт по дизайн проекту
+    dp_background_image:
+        label: Фоновое изображение
+        type: mediafinder
+        mode: image
+        tab: Первый экран и описание
+        comment: Если оставить поле пустым, на сайте останется исходное изображение.
+    dp_section2_title:
+        label: Заголовок описания
+        type: text
+        tab: Первый экран и описание
+        default: Под ваш стиль, задачи и бюджет
+    dp_section2_subtitle:
+        label: Первый абзац
+        type: richeditor
+        size: small
+        tab: Первый экран и описание
+        default: 'Мы&nbsp;реализуем как&nbsp;готовые дизайн-проекты, так&nbsp;и&nbsp;создаём их&nbsp;с&nbsp;нуля под&nbsp;ключ&nbsp;— с&nbsp;учётом планировки, образа жизни и&nbsp;бюджета.'
+    dp_section2_body:
+        label: Второй абзац
+        type: richeditor
+        size: small
+        tab: Первый экран и описание
+        default: 'Работаем поэтапно, с&nbsp;прозрачной сметой, авторским надзором и&nbsp;фотоотчётами. Итог&nbsp;— интерьер, в&nbsp;котором хочется жить.'
+
+    dp_we_can_title:
+        label: Заголовок блока
+        type: text
+        tab: Карточки
+        default: 'Вы можете:'
+    dp_we_can_image1:
+        label: Изображение первой карточки
+        type: mediafinder
+        mode: image
+        tab: Карточки
+    dp_we_can_text1:
+        label: Текст первой карточки
+        type: richeditor
+        size: small
+        tab: Карточки
+        default: 'Принести свой проект&nbsp;— и&nbsp;мы&nbsp;точно воплотим его&nbsp;в&nbsp;жизнь'
+    dp_we_can_image2:
+        label: Изображение второй карточки
+        type: mediafinder
+        mode: image
+        tab: Карточки
+    dp_we_can_text2:
+        label: Текст второй карточки
+        type: richeditor
+        size: small
+        tab: Карточки
+        default: 'Доверить нам&nbsp;всё: от&nbsp;замеров и&nbsp;планировок до&nbsp;декора и&nbsp;текстиля'
+
+    dp_portfolio_title:
+        label: Заголовок портфолио
+        type: text
+        tab: Портфолио и заявка
+        default: Портфолио
+        comment: Работы редактируются в разделе «Кейсы портфолио», этапы ремонта — в разделе «Как мы работаем».
+    dp_cta_title:
+        label: Заголовок формы
+        type: text
+        tab: Портфолио и заявка
+        default: Рассчитаем стоимость ремонта за 3 часа — бесплатно
+    dp_cta_subtitle:
+        label: Подзаголовок формы
+        type: textarea
+        size: small
+        tab: Портфолио и заявка
+        default: Оставьте заявку — подберём решение, сориентируем по срокам и бюджету.
+    dp_cta_button:
+        label: Текст кнопки формы
+        type: text
+        tab: Портфолио и заявка
+        default: Оставить заявку
+
+    dp_meta_title:
+        label: Title
+        type: text
+        tab: SEO
+    dp_meta_description:
+        label: Description
+        type: textarea
+        size: small
+        tab: SEO
