@@ -127,11 +127,35 @@ try {
     $urls = array_column(SiteSeo::sitemap(), 'loc');
     expectRepairPage(in_array('https://kv-tyumen.ru/repairs/' . $first->slug, $urls, true), 'Published page is in sitemap');
 
+    $second = $entries[1];
+    $firstUrl = '/repairs/' . $first->slug;
+    $secondUrl = '/repairs/' . $second->slug;
+    expectRepairPage(!str_contains($sourceBefore, $firstUrl), 'New pages are absent from the footer by default');
+    $first->show_in_footer = true;
+    $first->footer_title = 'Квартира & ремонт';
+    $first->footer_order = 20;
+    $first->save();
+    $second->show_in_footer = true;
+    $second->footer_order = 10;
+    $second->save();
+    foreach (['/repairs' => 'footer__link', '/policy' => 'footer-link'] as $path => $class) {
+        $pageHtml = renderRepairPage($path)[0];
+        $firstLink = '<a class="' . $class . '" href="' . $firstUrl . '">Квартира &amp; ремонт</a>';
+        $secondLink = '<a class="' . $class . '" href="' . $secondUrl . '">' . $second->title . '</a>';
+        expectRepairPage(substr_count($pageHtml, $firstLink) === 1 && substr_count($pageHtml, $secondLink) === 1, 'Both links render once with the expected labels on ' . $path);
+        expectRepairPage(strpos($pageHtml, $secondLink) < strpos($pageHtml, $firstLink), 'Footer order on ' . $path);
+    }
+    $first->show_in_footer = false;
+    $first->save();
+    expectRepairPage(!str_contains(renderRepairPage('/repairs')[0], $firstUrl), 'Unchecking removes the footer link');
+    expectRepairPage(in_array('https://kv-tyumen.ru' . $firstUrl, array_column(SiteSeo::sitemap(), 'loc'), true), 'Footer visibility does not affect the sitemap');
+
     foreach ([['is_enabled' => false], ['published_at' => now()->addDay()], ['expired_at' => now()->subDay()], ['draft_mode' => \Tailor\Classes\Scopes\DraftableScope::MODE_NEW_SAVED]] as $changes) {
         $hidden = EntryRecord::inSection('Site\\RepairPage')->find($entries[1]->id);
         $before = [];
         foreach ($changes as $key => $value) { $before[$key] = $hidden->$key; $hidden->$key = $value; }
         $hidden->save(['force' => true]);
+        expectRepairPage(!str_contains(renderRepairPage('/repairs')[0], $secondUrl), 'Unpublished page is absent from footer');
         $hiddenResult = renderRepairPage('/repairs/' . $hidden->slug);
         expectRepairPage($hiddenResult[1] === 404, 'Unpublished page returns 404: ' . json_encode($changes) . ', got ' . $hiddenResult[1]);
         expectRepairPage(!in_array('https://kv-tyumen.ru/repairs/' . $hidden->slug, array_column(SiteSeo::sitemap(), 'loc'), true), 'Unpublished page is absent from sitemap');
@@ -144,7 +168,7 @@ try {
     $html = renderRepairPage('/repairs/' . $first->slug)[0];
     expectRepairPage(!str_contains($html, 'class="faq"') && !str_contains($html, '"FAQPage"'), 'Deleted FAQ stays absent');
     expectRepairPage(!str_contains($html, 'class="seo-text"'), 'Deleted SEO text stays absent');
-    echo "PASS: independent pages, selected and default portfolio cards, metadata, inherited visuals, pricing, FAQ, canonical, breadcrumbs, sitemap, publication states and 404; source unchanged.\n";
+    echo "PASS: independent pages, selected and default portfolio cards, metadata, inherited visuals, pricing, FAQ, canonical, breadcrumbs, sitemap, footer links, publication states and 404; source unchanged.\n";
 } catch (Throwable $exception) {
     fwrite(STDERR, 'FAIL: ' . $exception->getMessage() . "\n");
     $failed = true;

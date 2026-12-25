@@ -1,0 +1,15 @@
+description = "Ссылки на страницы ремонта в футере"
+==
+function onStart()
+{
+    $this['footerPages'] = \App\Classes\SiteSeo::publishedEntries('Site\\RepairPage')
+        ->where('show_in_footer', true)
+        ->orderByRaw('footer_order is null')
+        ->orderBy('footer_order')
+        ->orderBy('id')
+        ->get(['id', 'slug', 'title', 'footer_title']);
+}
+==
+{% for item in footerPages %}
+    <a class="{{ linkClass|e }}" href="/repairs/{{ item.slug|url_encode }}">{{ (item.footer_title|trim ?: item.title)|e }}</a>
+{% endfor %}
